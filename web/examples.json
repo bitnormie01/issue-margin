@@ -1,0 +1,73 @@
+{
+  "network": "Test SDF Network ; September 2015",
+  "createdAt": "2026-12-22T17:27:21.846Z",
+  "lesson": [
+    {
+      "operationId": "27433476538048513",
+      "caption": "created"
+    },
+    {
+      "operationId": "27433476538048514",
+      "caption": "created"
+    }
+  ],
+  "all": [
+    {
+      "operationId": "27433476538048513",
+      "caption": "created"
+    },
+    {
+      "operationId": "27433476538048514",
+      "caption": "created"
+    },
+    {
+      "operationId": "27433480832987137",
+      "caption": "moved"
+    },
+    {
+      "operationId": "27433485127933953",
+      "caption": "retired"
+    },
+    {
+      "operationId": "27433489422880769",
+      "caption": "moved"
+    }
+  ],
+  "operations": [
+    {
+      "title": "Issuer pays a holder CLASS",
+      "operationId": "27433476538048513",
+      "transactionHash": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
+      "expected": "created",
+      "caption": "created"
+    },
+    {
+      "title": "Holder pays PTS to the CLASS issuer",
+      "operationId": "27433476538048514",
+      "transactionHash": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
+      "expected": "moved",
+      "caption": "created"
+    },
+    {
+      "title": "Holder pays another holder",
+      "operationId": "27433480832987137",
+      "transactionHash": "2e06005b5e935846350d2fbf71a35d7ce69bad403ac5297c7a9cf07d4555e893",
+      "expected": "moved",
+      "caption": "moved"
+    },
+    {
+      "title": "Holder returns PTS to its issuer",
+      "operationId": "27433485127933953",
+      "transactionHash": "3baf8e5524b582a053dde92ea66a7d1dbd4984b3c7a5aeb42b99cb9524dce6ad",
+      "expected": "retired",
+      "caption": "retired"
+    },
+    {
+      "title": "XLM payment (not judged)",
+      "operationId": "27433489422880769",
+      "transactionHash": "25098c059645aacbf58b481a6e929ee425dcfec7bb00d6bd92439aa9b409e6d7",
+      "expected": "unverified",
+      "caption": "moved"
+    }
+  ]
+}

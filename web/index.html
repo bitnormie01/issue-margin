@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://horizon-testnet.stellar.org; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Issue Margin — check payment captions on Stellar Testnet</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="network">Stellar Testnet · read-only</p>
+      <h1>Issue Margin</h1>
+      <p class="lede">
+        A payment can <strong>create</strong> tokens, <strong>move</strong> them or <strong>retire</strong> them, and all
+        three say “payment”. Check your caption against the record before you publish it.
+      </p>
+    </header>
+
+    <main>
+      <form id="worksheet" autocomplete="off" novalidate>
+        <ol id="rows"></ol>
+        <div class="actions">
+          <button type="submit" id="check" class="primary">Check captions</button>
+          <button type="button" id="add">Add row</button>
+          <span class="spacer"></span>
+          <button type="button" id="sample-lesson">Load the lesson pair</button>
+          <button type="button" id="sample-all">Load all samples</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+
+      <section class="rules" aria-labelledby="rules-title">
+        <h2 id="rules-title">How a verdict is decided</h2>
+        <p>Each payment is compared with the issuer of <em>its own</em> asset — never a ticker, domain or neighbouring row.</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">On the same payment</th>
+              <th scope="col">What happened</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The sender issues the asset</td>
+              <td>Created tokens</td>
+            </tr>
+            <tr>
+              <td>The receiver issues the asset</td>
+              <td>Retired tokens</td>
+            </tr>
+            <tr>
+              <td>Neither account issues the asset</td>
+              <td>Moved existing tokens</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <strong>Could not verify</strong> is not the same as a wrong caption. It covers XLM, path payments, contract
+          calls, muxed addresses, failed transactions, missing records and unreadable responses.
+        </p>
+        <p>
+          A verdict describes one Testnet operation. It says nothing about total supply, who controls an account, or any
+          off-ledger redemption.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

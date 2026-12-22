@@ -1,0 +1,282 @@
+:root {
+  color-scheme: light;
+  --ink: #1c1a17;
+  --muted: #625d55;
+  --paper: #f6f3ec;
+  --card: #fffdf8;
+  --rule: #ddd6c8;
+  --accent: #2b4a8b;
+  --good: #17603a;
+  --bad: #a1261b;
+  --unknown: #6b5a12;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+h1,
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 2.2rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+.network {
+  display: inline-block;
+  margin: 0;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lede {
+  max-width: 46rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+}
+
+#rows {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  --tone: var(--rule);
+  padding: 0.9rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 0.4rem solid var(--tone);
+  border-radius: 0.4rem;
+}
+
+.row[data-status='supported'] {
+  --tone: var(--good);
+}
+
+.row[data-status='contradicted'] {
+  --tone: var(--bad);
+}
+
+.row[data-status='unverified'] {
+  --tone: var(--unknown);
+  border-style: dashed;
+  border-left-style: dashed;
+}
+
+.draft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.draft label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.draft label:first-child {
+  flex: 1 1 16rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  border: 1px solid #b9b1a0;
+  border-radius: 0.3rem;
+  background: #fff;
+  padding: 0.45rem 0.65rem;
+}
+
+input {
+  width: 100%;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid #e2a21b;
+  outline-offset: 2px;
+}
+
+.remove {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+#status {
+  min-height: 1.4em;
+  margin: 0.6rem 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.result p {
+  margin: 0.55rem 0 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 0.25rem;
+  background: var(--tone);
+  color: #fff;
+  font-weight: 700;
+}
+
+.row[data-status='unverified'] .badge {
+  background: transparent;
+  color: var(--unknown);
+  border: 2px dashed var(--unknown);
+}
+
+.headline {
+  font-size: 1.15rem;
+}
+
+.why,
+.note {
+  color: var(--muted);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.2rem 0.9rem;
+  margin: 0.7rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.88rem;
+}
+
+dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+code {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.match {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.match.is {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+a {
+  color: var(--accent);
+}
+
+.links a {
+  margin-left: 0.75rem;
+}
+
+.rules {
+  margin-top: 2rem;
+  border-top: 2px solid var(--ink);
+  font-size: 0.92rem;
+}
+
+.rules table {
+  border-collapse: collapse;
+}
+
+.rules th,
+.rules td {
+  padding: 0.35rem 1.25rem 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+@media (max-width: 34rem) {
+  dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  dd {
+    margin-bottom: 0.4rem;
+  }
+
+  .spacer {
+    flex-basis: 100%;
+  }
+}

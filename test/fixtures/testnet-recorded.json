@@ -1,0 +1,215 @@
+{
+  "note": "Recorded copy of real Testnet Horizon responses for offline tests. Not a live result.",
+  "samples": [
+    {
+      "title": "Issuer pays a holder CLASS",
+      "operationId": "27433476538048513",
+      "transactionHash": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
+      "expected": "created",
+      "caption": "created"
+    },
+    {
+      "title": "Holder pays PTS to the CLASS issuer",
+      "operationId": "27433476538048514",
+      "transactionHash": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
+      "expected": "moved",
+      "caption": "created"
+    },
+    {
+      "title": "Holder pays another holder",
+      "operationId": "27433480832987137",
+      "transactionHash": "2e06005b5e935846350d2fbf71a35d7ce69bad403ac5297c7a9cf07d4555e893",
+      "expected": "moved",
+      "caption": "moved"
+    },
+    {
+      "title": "Holder returns PTS to its issuer",
+      "operationId": "27433485127933953",
+      "transactionHash": "3baf8e5524b582a053dde92ea66a7d1dbd4984b3c7a5aeb42b99cb9524dce6ad",
+      "expected": "retired",
+      "caption": "retired"
+    },
+    {
+      "title": "XLM payment (not judged)",
+      "operationId": "27433489422880769",
+      "transactionHash": "25098c059645aacbf58b481a6e929ee425dcfec7bb00d6bd92439aa9b409e6d7",
+      "expected": "unverified",
+      "caption": "moved"
+    }
+  ],
+  "records": {
+    "/": {
+      "network_passphrase": "Test SDF Network ; September 2015"
+    },
+    "/operations/27433476538048513": {
+      "id": "27433476538048513",
+      "paging_token": "27433476538048513",
+      "transaction_successful": true,
+      "source_account": "GAAXOGCO7KJEHHK5CYF773PWIDYEXADUT5WK76TBGQ5GL5W2E34OLYO4",
+      "type": "payment",
+      "type_i": 1,
+      "created_at": "2026-12-22T17:27:07Z",
+      "transaction_hash": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
+      "asset_type": "credit_alphanum12",
+      "asset_code": "CLASS",
+      "asset_issuer": "GAAXOGCO7KJEHHK5CYF773PWIDYEXADUT5WK76TBGQ5GL5W2E34OLYO4",
+      "from": "GAAXOGCO7KJEHHK5CYF773PWIDYEXADUT5WK76TBGQ5GL5W2E34OLYO4",
+      "to": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "amount": "25.0000000"
+    },
+    "/transactions/d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e": {
+      "memo": "issue-margin sample",
+      "memo_bytes": "aXNzdWUtbWFyZ2luIHNhbXBsZQ==",
+      "id": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
+      "paging_token": "27433476538048512",
+      "successful": true,
+      "hash": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
+      "ledger": 6387354,
+      "created_at": "2026-12-22T17:27:07Z",
+      "source_account": "GAAXOGCO7KJEHHK5CYF773PWIDYEXADUT5WK76TBGQ5GL5W2E34OLYO4",
+      "source_account_sequence": "27433467948040194",
+      "fee_account": "GAAXOGCO7KJEHHK5CYF773PWIDYEXADUT5WK76TBGQ5GL5W2E34OLYO4",
+      "fee_charged": "200",
+      "max_fee": "200",
+      "operation_count": 2,
+      "memo_type": "text",
+      "preconditions": {
+        "timebounds": {
+          "min_time": "0",
+          "max_time": "1797960482"
+        }
+      }
+    },
+    "/operations/27433476538048514": {
+      "id": "27433476538048514",
+      "paging_token": "27433476538048514",
+      "transaction_successful": true,
+      "source_account": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "type": "payment",
+      "type_i": 1,
+      "created_at": "2026-12-22T17:27:07Z",
+      "transaction_hash": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
+      "asset_type": "credit_alphanum4",
+      "asset_code": "PTS",
+      "asset_issuer": "GCUE225XU2CS53R2RJNW2CLLFFERABHQKVRC4AGAGO7C5LVQPTOZ3GNR",
+      "from": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "to": "GAAXOGCO7KJEHHK5CYF773PWIDYEXADUT5WK76TBGQ5GL5W2E34OLYO4",
+      "amount": "10.0000000"
+    },
+    "/operations/27433480832987137": {
+      "id": "27433480832987137",
+      "paging_token": "27433480832987137",
+      "transaction_successful": true,
+      "source_account": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "type": "payment",
+      "type_i": 1,
+      "created_at": "2026-12-22T17:27:12Z",
+      "transaction_hash": "2e06005b5e935846350d2fbf71a35d7ce69bad403ac5297c7a9cf07d4555e893",
+      "asset_type": "credit_alphanum4",
+      "asset_code": "PTS",
+      "asset_issuer": "GCUE225XU2CS53R2RJNW2CLLFFERABHQKVRC4AGAGO7C5LVQPTOZ3GNR",
+      "from": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "to": "GAAQNBNXYUWAPUJOXDKUIPNOMO46SZVX6UBXE5JCLD3RK5V2OIICVD7O",
+      "amount": "5.0000000"
+    },
+    "/transactions/2e06005b5e935846350d2fbf71a35d7ce69bad403ac5297c7a9cf07d4555e893": {
+      "memo": "issue-margin sample",
+      "memo_bytes": "aXNzdWUtbWFyZ2luIHNhbXBsZQ==",
+      "id": "2e06005b5e935846350d2fbf71a35d7ce69bad403ac5297c7a9cf07d4555e893",
+      "paging_token": "27433480832987136",
+      "successful": true,
+      "hash": "2e06005b5e935846350d2fbf71a35d7ce69bad403ac5297c7a9cf07d4555e893",
+      "ledger": 6387355,
+      "created_at": "2026-12-22T17:27:12Z",
+      "source_account": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "source_account_sequence": "27433467948040193",
+      "fee_account": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "fee_charged": "100",
+      "max_fee": "100",
+      "operation_count": 1,
+      "memo_type": "text",
+      "preconditions": {
+        "timebounds": {
+          "min_time": "0",
+          "max_time": "1797960487"
+        }
+      }
+    },
+    "/operations/27433485127933953": {
+      "id": "27433485127933953",
+      "paging_token": "27433485127933953",
+      "transaction_successful": true,
+      "source_account": "GAAQNBNXYUWAPUJOXDKUIPNOMO46SZVX6UBXE5JCLD3RK5V2OIICVD7O",
+      "type": "payment",
+      "type_i": 1,
+      "created_at": "2026-12-22T17:27:17Z",
+      "transaction_hash": "3baf8e5524b582a053dde92ea66a7d1dbd4984b3c7a5aeb42b99cb9524dce6ad",
+      "asset_type": "credit_alphanum4",
+      "asset_code": "PTS",
+      "asset_issuer": "GCUE225XU2CS53R2RJNW2CLLFFERABHQKVRC4AGAGO7C5LVQPTOZ3GNR",
+      "from": "GAAQNBNXYUWAPUJOXDKUIPNOMO46SZVX6UBXE5JCLD3RK5V2OIICVD7O",
+      "to": "GCUE225XU2CS53R2RJNW2CLLFFERABHQKVRC4AGAGO7C5LVQPTOZ3GNR",
+      "amount": "2.0000000"
+    },
+    "/transactions/3baf8e5524b582a053dde92ea66a7d1dbd4984b3c7a5aeb42b99cb9524dce6ad": {
+      "memo": "issue-margin sample",
+      "memo_bytes": "aXNzdWUtbWFyZ2luIHNhbXBsZQ==",
+      "id": "3baf8e5524b582a053dde92ea66a7d1dbd4984b3c7a5aeb42b99cb9524dce6ad",
+      "paging_token": "27433485127933952",
+      "successful": true,
+      "hash": "3baf8e5524b582a053dde92ea66a7d1dbd4984b3c7a5aeb42b99cb9524dce6ad",
+      "ledger": 6387356,
+      "created_at": "2026-12-22T17:27:17Z",
+      "source_account": "GAAQNBNXYUWAPUJOXDKUIPNOMO46SZVX6UBXE5JCLD3RK5V2OIICVD7O",
+      "source_account_sequence": "27433467948040193",
+      "fee_account": "GAAQNBNXYUWAPUJOXDKUIPNOMO46SZVX6UBXE5JCLD3RK5V2OIICVD7O",
+      "fee_charged": "100",
+      "max_fee": "100",
+      "operation_count": 1,
+      "memo_type": "text",
+      "preconditions": {
+        "timebounds": {
+          "min_time": "0",
+          "max_time": "1797960492"
+        }
+      }
+    },
+    "/operations/27433489422880769": {
+      "id": "27433489422880769",
+      "paging_token": "27433489422880769",
+      "transaction_successful": true,
+      "source_account": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "type": "payment",
+      "type_i": 1,
+      "created_at": "2026-12-22T17:27:22Z",
+      "transaction_hash": "25098c059645aacbf58b481a6e929ee425dcfec7bb00d6bd92439aa9b409e6d7",
+      "asset_type": "native",
+      "from": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "to": "GAAQNBNXYUWAPUJOXDKUIPNOMO46SZVX6UBXE5JCLD3RK5V2OIICVD7O",
+      "amount": "1.0000000"
+    },
+    "/transactions/25098c059645aacbf58b481a6e929ee425dcfec7bb00d6bd92439aa9b409e6d7": {
+      "memo": "issue-margin sample",
+      "memo_bytes": "aXNzdWUtbWFyZ2luIHNhbXBsZQ==",
+      "id": "25098c059645aacbf58b481a6e929ee425dcfec7bb00d6bd92439aa9b409e6d7",
+      "paging_token": "27433489422880768",
+      "successful": true,
+      "hash": "25098c059645aacbf58b481a6e929ee425dcfec7bb00d6bd92439aa9b409e6d7",
+      "ledger": 6387357,
+      "created_at": "2026-12-22T17:27:22Z",
+      "source_account": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "source_account_sequence": "27433467948040194",
+      "fee_account": "GD2B56JWZISYDCBCMJMLCQU5EHMDNHG33CG2ICE3QJGRACOI5KJIOXDR",
+      "fee_charged": "100",
+      "max_fee": "100",
+      "operation_count": 1,
+      "memo_type": "text",
+      "preconditions": {
+        "timebounds": {
+          "min_time": "0",
+          "max_time": "1797960496"
+        }
+      }
+    }
+  }
+}
