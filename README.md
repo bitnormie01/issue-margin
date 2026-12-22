@@ -1,27 +1,28 @@
 # Issue Margin
 
-**Check which Stellar payments actually created tokens, before you caption them.**
+**A fact-checker for Stellar token claims in docs: does the transaction you cite really create, move or retire tokens?**
 
-[![Watch the demo: two payments captioned "created tokens", one of them wrong](docs/demo/thumbnail.png)](docs/demo/issue-margin-demo.mp4)
+[![Watch the demo (about 90 seconds, narrated)](docs/demo/thumbnail.png)](docs/demo/issue-margin-demo.mp4)
 
-On Stellar, issuing an asset, passing it around and returning it to the issuer are all the same operation: a
-`payment`. Which one happened depends on whether the sender or the receiver is the issuer of **that payment's own
-asset**. It is easy to get wrong, especially when a payment goes to an account that issues a *different* asset.
+## The problem
 
-Issue Margin is a small worksheet for that check. Enter operation IDs, pick the caption you intend to publish
-(*created*, *moved* or *retired*), and click once. It reads the records from Stellar Testnet and marks each caption
-**supported**, **contradicted**, or **could not verify**.
+On Stellar, issuing an asset, passing it around and returning it to the issuer can all be the same operation: a
+`payment`. Which one happened depends on whether the sender or receiver issues **that payment's own asset**. Path
+payments, claimable balances, clawbacks and contract transfers add more ways to get the sentence wrong. A tutorial that
+captions a transfer as "mints tokens" teaches the wrong model, and nothing fails when it does.
+
+Issue Margin takes the whole document. Paste it (or open a file): every Testnet transaction hash, operation ID or
+explorer link in it is read, the claim on that line is picked up from its words, and each is marked **supported**,
+**contradicted**, **could not verify** or **no claim found**. The same check runs from the command line, so a docs
+repository can fail its build on a wrong caption.
 
 ## Who it is for
 
-People who write or review teaching material about Stellar assets (tutorials, docs, course slides, explainers) and
-want each example transaction labelled correctly. A block explorer shows the sender, receiver and issuer; this does
-the comparison, tests your wording against it, and says plainly when it cannot tell.
+People who write or review Stellar teaching material: tutorial authors, documentation maintainers, course writers.
 
-## How to run
+## Try it
 
-You need **Node 22.12 or later**. There are no environment variables, keys, wallets or accounts, and nothing to
-install to run the app.
+You need **Node 22.12 or later**. No keys, wallet, account or environment variables, and nothing to install.
 
 ```sh
 git clone https://github.com/bitnormie01/issue-margin
@@ -29,112 +30,115 @@ cd issue-margin
 npm start
 ```
 
-Open <http://127.0.0.1:4173>, click **Load the lesson pair**, then **Check captions**. (If the port is taken, set
-`PORT` to another number.)
+Open <http://127.0.0.1:4173> and click **Try the sample lesson** (set `PORT` if 4173 is taken). The lesson has nine
+sentences, some wrong on purpose: you should see 4 supported, 4 contradicted and 1 could not be verified (an XLM
+payment). Change the claim in any row and the verdict updates. **Download report** saves the result as Markdown.
 
-You should see two payments from one transaction, both captioned *created*:
+From the command line:
 
-| Row | What the payment is | Result |
-| --- | --- | --- |
-| 1 | The CLASS issuer pays 25 CLASS to a holder | ✓ supported: created |
-| 2 | That holder pays 10 PTS to the CLASS issuer, who does **not** issue PTS | ✕ contradicted: moved |
+```sh
+node cli.js web/sample-lesson.md           # exit 1: some claims are contradicted
+node cli.js --strict docs/*.md             # also fail on anything unverifiable
+```
 
-Change row 2's caption to *Moved existing tokens*, check again, and it is supported. **Load all samples** adds a
-holder-to-holder transfer, a retirement and an XLM payment that the app declines to judge. You can also type the ID
-of any recent Testnet operation.
+In another repository's GitHub Actions:
+
+```yaml
+- uses: actions/checkout@v4
+  with: { repository: bitnormie01/issue-margin, path: issue-margin }
+- run: node issue-margin/cli.js docs/lesson.md
+```
+
+## What gets judged
+
+Each movement is compared with the issuer of its own asset.
+
+| The record | Verdict word |
+| --- | --- |
+| The issuer is the source | Created |
+| The issuer is the receiver | Retired |
+| The issuer is on neither end | Moved |
+| Clawback by the issuer | Clawed back (also satisfies "retired") |
+
+- **Payments**, **clawbacks** and **claimable balance** creation and claims.
+- **Path payments**: the sent and delivered sides are judged separately, and trade effects show when an issuer's own
+  offer creates or retires units.
+- **Contract transfers, mints and burns** of classic assets, from Horizon's `asset_balance_changes`.
+- **A transaction hash** covers all its operations. If they differ, naming the asset on the line narrows it
+  ("creates the 2 CLASS"); otherwise the answer is *could not verify*.
+- Anything not understood (and possibly able to create or destroy units) never produces "contradicted".
+
+The claim is read from keywords ("mints", "transfers", "burns", "claws back" …). A line with none or several gets
+*no claim found*; you can pick one.
 
 ## On Testnet
 
-Made for this project with throwaway Friendbot accounts
-([`web/examples.json`](web/examples.json) has the full list):
+Made for this project with throwaway Friendbot accounts by `npm run examples`
+([`web/sample-lesson.md`](web/sample-lesson.md) is the lesson built from them):
 
-| Payment | Operation ID | Transaction |
-| --- | --- | --- |
-| Created | `27433476538048513` | [`d13e4579…ecb74e`](https://stellar.expert/explorer/testnet/tx/d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e) |
-| Moved (pays another asset's issuer) | `27433476538048514` | same transaction |
-| Moved | `27433480832987137` | [`2e06005b…55e893`](https://stellar.expert/explorer/testnet/tx/2e06005b5e935846350d2fbf71a35d7ce69bad403ac5297c7a9cf07d4555e893) |
-| Retired | `27433485127933953` | [`3baf8e55…4dce6ad`](https://stellar.expert/explorer/testnet/tx/3baf8e5524b582a053dde92ea66a7d1dbd4984b3c7a5aeb42b99cb9524dce6ad) |
-| XLM, not judged | `27433489422880769` | [`25098c05…09e6d7`](https://stellar.expert/explorer/testnet/tx/25098c059645aacbf58b481a6e929ee425dcfec7bb00d6bd92439aa9b409e6d7) |
+| What happened | Movements | Operation ID | Transaction |
+| --- | --- | --- | --- |
+| Issuer pays a holder CLASS | created CLASS | `27450845385736193` | [`2648c863…`](https://stellar.expert/explorer/testnet/tx/2648c86390009a18fdd4cd9788c3a27c6fbf14f47d40afee7badf5d979008d67) |
+| Holder pays PTS to the CLASS issuer | moved PTS | `27450845385736194` | [`2648c863…`](https://stellar.expert/explorer/testnet/tx/2648c86390009a18fdd4cd9788c3a27c6fbf14f47d40afee7badf5d979008d67) |
+| Holder pays another holder | moved PTS | `27450849680699393` | [`10bff06a…`](https://stellar.expert/explorer/testnet/tx/10bff06afd378b312a80bc231a06ccdc87965ca19aa38ac0af651e6bc00556b0) |
+| Holder returns PTS to its issuer | retired PTS | `27450853975666689` | [`ba6f0097…`](https://stellar.expert/explorer/testnet/tx/ba6f009767ce418db53245e85628cc4b7903e63784833e446f68a9062e2cecd0) |
+| Issuer claws back CLASS | clawedback CLASS | `27450862565613569` | [`cb4226ee…`](https://stellar.expert/explorer/testnet/tx/cb4226ee02b130dd510908d33cf5478744592f8765129dbd1f3a6837f6dbe2b7) |
+| Issuer creates a claimable balance | created CLASS | `27450866860597249` | [`df943bf3…`](https://stellar.expert/explorer/testnet/tx/df943bf3ae6624473c3ea109b94ce7a0cd8cc92b1afc1fe541bfd193d223405e) |
+| PTS issuer path-pays CLASS | created PTS + moved CLASS | `27450875450511361` | [`6d1725b1…`](https://stellar.expert/explorer/testnet/tx/6d1725b1772f815442bf93d362f293625f1c77d7fe5f49c33eeae76e4b15b600) |
+| CLASS moved by its asset contract | moved CLASS | `27450884040503297` | [`37193e7a…`](https://stellar.expert/explorer/testnet/tx/37193e7aaab7deecdf3fd06ad9a814c0f8a084d9531764bc7d2cba994c8f24dc) |
+| XLM payment (not judged) | not judged | `27450858270629889` | [`df94c1ae…`](https://stellar.expert/explorer/testnet/tx/df94c1ae3a9e27aa3a704fcbc6976e6ef6de7803dd8b1055ffb528be22615f40) |
 
-There is no smart contract: the project is about classic asset payments, and the app only reads.
-
-### Check them yourself
-
-```sh
-npm ci
-npm run verify:examples
-```
-
-This shares no code with the app. It decodes each signed transaction envelope, re-hashes it, and works out the
-payment kind from the XDR. While public RPC still has the transaction (about a week), it also compares with the
-`mint`, `transfer` or `burn` event the network itself recorded.
-
-### Make your own (for example after a Testnet reset)
+There is no smart contract of our own. The one contract call uses the sample asset's built-in Stellar Asset Contract.
 
 ```sh
 npm ci
-npm run examples
+npm run verify:examples   # second opinion that shares no code with the app
 ```
 
-This funds four new accounts with Friendbot, issues two demo assets, submits one payment of each kind and rewrites
-`web/examples.json`. The secret keys exist only in memory while the script runs.
+It re-hashes each signed envelope and works out the movements from the XDR. While public RPC still holds a transaction
+(about a week) it also requires the network's `mint` / `transfer` / `burn` / `clawback` events to agree.
 
-## How a verdict is reached
+**After a Testnet reset** these records disappear: `npm run examples` makes new ones and rewrites the lesson.
 
-For each row, on every click, the browser reads from `https://horizon-testnet.stellar.org` and nowhere else:
+## Why this, when the network already has asset events
 
-1. `GET /` must identify itself as Testnet.
-2. `GET /operations/{id}` and `GET /transactions/{hash}` must be the records asked for. The operation ID encodes its
-   ledger and position, so it has to sit inside that transaction; both must have succeeded at the same time.
-3. Only a plain classic payment between two different, non-muxed accounts is classified:
+The rule is documented: the [clawback guide](https://developers.stellar.org/docs/build/guides/transactions/clawbacks)
+says sending an asset to its issuing account is equivalent to burning it, and
+[CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md) makes the network emit `mint`,
+`transfer` and `burn` events, noting that tracking asset movement had been complex
+([blog](https://stellar.org/blog/developers/stellar-events-track-all-the-things)). Those are for programs reading
+chain data. Public RPC keeps them for about a week, and nothing compares them with what a sentence says. Issue Margin
+does that comparison, from Horizon records, for the transactions a document cites.
 
-| On the same payment | Result |
-| --- | --- |
-| Sender is the asset's issuer | Created |
-| Receiver is the asset's issuer | Retired |
-| Neither is | Moved |
-
-Anything else (XLM, path payments, contract calls, muxed addresses, failed or missing records, timeouts, unreadable
-responses) is **could not verify**, never "your caption is wrong". Editing a row removes its verdict, and an answer
-that arrives for an older draft is dropped.
-
-Operation IDs are larger than JavaScript can hold exactly as numbers, so they are kept as strings and `BigInt`.
+**Evidence of need:** we know of nobody who has asked for this tool, and we have done no user research. The case is
+reasoned from how these operations look alike.
 
 ## Code
 
 ```
-web/lib/verify.js      the rules (pure functions)
-web/lib/horizon.js     the only network code: read-only GETs to one host
-web/lib/check.js       one click: read, bind, classify
-web/lib/worksheet.js   row state; drops stale answers
-web/app.js             draws the page, inserting data as text only
-server.js              serves web/ on 127.0.0.1
-scripts/               make and independently verify the Testnet samples
-test/                  unit tests
+web/lib/verify.js   rules: operation record -> movements -> verdict (pure)
+web/lib/refs.js     finds citations and claims in a document (pure)
+web/lib/check.js    reads records and binds each operation to its transaction
+web/lib/horizon.js  the only network code: read-only GETs to one host
+web/lib/report.js   Markdown report, shared by page and CLI
+web/app.js, cli.js  the two front ends
+server.js           serves web/ on 127.0.0.1
+scripts/            make and independently verify the Testnet samples
+test/               offline tests (synthetic records and saved Horizon responses)
 ```
 
-The app is plain HTML, CSS and ES modules with no runtime dependencies and no build step. `web/` can be served by any
-static host. The only dependency, `@stellar/stellar-sdk`, is used by the two sample scripts.
-
-```sh
-npm test
-```
-
-The tests run offline on synthetic records (invented accounts) and on a saved copy of the Horizon responses for the
-samples above. The app never loads either: every verdict it shows comes from a fresh read.
+Plain ES modules, no runtime dependencies, no build step: `web/` can be served by any static host.
+`@stellar/stellar-sdk` is used only by the two sample scripts. Run the tests with `npm test`.
 
 ## Limits
 
-- **Testnet only.** There is no mainnet option.
-- **Plain classic payments only.** Asset Contract transfers, path payments, clawbacks and claimable balances can also
-  create, move or remove units; here they show as *could not verify*.
-- **One operation at a time.** A verdict says nothing about total supply, who controls an account, or off-ledger
-  redemption.
-- **Horizon is trusted.** The page checks that the responses are consistent with each other, not against ledger
-  signatures.
-- **You need the operation ID.** A transaction hash or explorer link is not accepted yet.
-- Nothing is saved or exported, and there is no hosted copy.
-- The need is reasoned from how these payments look, not from user research.
+- **Testnet only.** Mainnet links are reported as such and not read.
+- **Horizon is trusted.** Responses are checked for consistency with each other, not against ledger signatures.
+- **Keyword claim reading**, English only, one line at a time. It does not understand negation ("does not create").
+- **Not judged:** XLM, liquidity pool deposits and withdrawals, offers that trade, claimable balance
+  clawbacks, and contract tokens that are not classic assets.
+- A verdict says nothing about total supply, who controls an account, or off-ledger redemption.
+- At most 30 citations per document.
 
 ## License
 
