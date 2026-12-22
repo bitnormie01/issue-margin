@@ -2,6 +2,8 @@
 
 **A fact-checker for Stellar token claims in docs: does the transaction you cite really create, move or retire tokens?**
 
+**Live page (Testnet, read only):** https://bitnormie01.github.io/issue-margin/
+
 [![Watch the demo (about 90 seconds, narrated)](docs/demo/thumbnail.png)](docs/demo/issue-margin-demo.mp4)
 
 ## The problem
