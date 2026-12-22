@@ -17,56 +17,49 @@
       <p class="network">Stellar Testnet · read-only</p>
       <h1>Issue Margin</h1>
       <p class="lede">
-        A payment can <strong>create</strong> tokens, <strong>move</strong> them or <strong>retire</strong> them, and all
-        three say “payment”. Check your caption against the record before you publish it.
+        A Stellar payment can <strong>create</strong> tokens, <strong>move</strong> them or <strong>retire</strong> them,
+        and all three say “payment”. Paste a tutorial or article: every Testnet transaction it cites is read and compared
+        with what the sentence claims.
       </p>
     </header>
 
     <main>
-      <form id="worksheet" autocomplete="off" novalidate>
-        <ol id="rows"></ol>
+      <form id="checker" autocomplete="off" novalidate>
+        <label for="document">Your document: text with transaction hashes, operation IDs or explorer links</label>
+        <textarea id="document" rows="10" spellcheck="false" placeholder="Step 2: the issuer creates 25 CLASS. https://stellar.expert/explorer/testnet/tx/…"></textarea>
         <div class="actions">
-          <button type="submit" id="check" class="primary">Check captions</button>
-          <button type="button" id="add">Add row</button>
+          <button type="submit" id="check" class="primary">Check claims</button>
+          <button type="button" id="sample">Try the sample lesson</button>
+          <label class="upload">Open a file <input id="file" type="file" accept=".md,.mdx,.txt,.html,.rst,.adoc" /></label>
           <span class="spacer"></span>
-          <button type="button" id="sample-lesson">Load the lesson pair</button>
-          <button type="button" id="sample-all">Load all samples</button>
+          <button type="button" id="export" hidden>Download report</button>
         </div>
         <p id="status" role="status"></p>
       </form>
 
+      <ol id="rows"></ol>
+
       <section class="rules" aria-labelledby="rules-title">
         <h2 id="rules-title">How a verdict is decided</h2>
-        <p>Each payment is compared with the issuer of <em>its own</em> asset — never a ticker, domain or neighbouring row.</p>
+        <p>Each movement is compared with the issuer of <em>its own</em> asset, never a ticker, domain or neighbouring row.</p>
         <table>
           <thead>
-            <tr>
-              <th scope="col">On the same payment</th>
-              <th scope="col">What happened</th>
-            </tr>
+            <tr><th scope="col">What the record shows</th><th scope="col">Verdict word</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td>The sender issues the asset</td>
-              <td>Created tokens</td>
-            </tr>
-            <tr>
-              <td>The receiver issues the asset</td>
-              <td>Retired tokens</td>
-            </tr>
-            <tr>
-              <td>Neither account issues the asset</td>
-              <td>Moved existing tokens</td>
-            </tr>
+            <tr><td>The asset’s issuer is the source</td><td>Created tokens</td></tr>
+            <tr><td>The asset’s issuer is the receiver</td><td>Retired tokens</td></tr>
+            <tr><td>The issuer is on neither end</td><td>Moved existing tokens</td></tr>
+            <tr><td>A clawback by the issuer</td><td>Clawed back (also counts as retired)</td></tr>
           </tbody>
         </table>
         <p>
-          <strong>Could not verify</strong> is not the same as a wrong caption. It covers XLM, path payments, contract
-          calls, muxed addresses, failed transactions, missing records and unreadable responses.
+          Judged: payments, path payments, clawbacks, claimable balance creation and claims, and classic assets moved by a
+          contract call. <strong>Could not verify</strong> is not the same as a wrong claim.
         </p>
         <p>
-          A verdict describes one Testnet operation. It says nothing about total supply, who controls an account, or any
-          off-ledger redemption.
+          The claim is read from the words on the cited line. It is a keyword match, so check the “Claim read from your
+          text” box. A verdict says nothing about total supply, who controls an account or off-ledger redemption.
         </p>
       </section>
     </main>

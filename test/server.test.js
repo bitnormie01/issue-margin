@@ -23,7 +23,7 @@ const get = (path, method = 'GET') =>
   });
 
 test('serves the worksheet and its modules', async () => {
-  for (const path of ['/', '/app.js', '/lib/verify.js', '/styles.css', '/examples.json']) {
+  for (const path of ['/', '/app.js', '/lib/verify.js', '/styles.css', '/examples.json', '/sample-lesson.md']) {
     assert.equal((await get(path)).status, 200, path);
   }
   assert.match((await get('/')).headers['content-type'], /text\/html/);

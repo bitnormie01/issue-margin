@@ -1,73 +1,95 @@
 {
   "network": "Test SDF Network ; September 2015",
-  "createdAt": "2026-12-22T17:27:21.846Z",
-  "lesson": [
-    {
-      "operationId": "27433476538048513",
-      "caption": "created"
-    },
-    {
-      "operationId": "27433476538048514",
-      "caption": "created"
-    }
-  ],
-  "all": [
-    {
-      "operationId": "27433476538048513",
-      "caption": "created"
-    },
-    {
-      "operationId": "27433476538048514",
-      "caption": "created"
-    },
-    {
-      "operationId": "27433480832987137",
-      "caption": "moved"
-    },
-    {
-      "operationId": "27433485127933953",
-      "caption": "retired"
-    },
-    {
-      "operationId": "27433489422880769",
-      "caption": "moved"
-    }
-  ],
+  "createdAt": "2026-12-22T23:04:52.070Z",
   "operations": [
     {
       "title": "Issuer pays a holder CLASS",
-      "operationId": "27433476538048513",
-      "transactionHash": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
-      "expected": "created",
-      "caption": "created"
+      "operationId": "27450845385736193",
+      "transactionHash": "2648c86390009a18fdd4cd9788c3a27c6fbf14f47d40afee7badf5d979008d67",
+      "movements": [
+        "created CLASS"
+      ],
+      "sentence": "The school creates 25 CLASS by paying a student.",
+      "cite": "op"
     },
     {
       "title": "Holder pays PTS to the CLASS issuer",
-      "operationId": "27433476538048514",
-      "transactionHash": "d13e45793194e2e67df9aa491b0baac80cbbbb798d5ddb7c016b1e17afecb74e",
-      "expected": "moved",
-      "caption": "created"
+      "operationId": "27450845385736194",
+      "transactionHash": "2648c86390009a18fdd4cd9788c3a27c6fbf14f47d40afee7badf5d979008d67",
+      "movements": [
+        "moved PTS"
+      ],
+      "sentence": "Paying 10 PTS to the school creates more PTS.",
+      "cite": "op"
     },
     {
       "title": "Holder pays another holder",
-      "operationId": "27433480832987137",
-      "transactionHash": "2e06005b5e935846350d2fbf71a35d7ce69bad403ac5297c7a9cf07d4555e893",
-      "expected": "moved",
-      "caption": "moved"
+      "operationId": "27450849680699393",
+      "transactionHash": "10bff06afd378b312a80bc231a06ccdc87965ca19aa38ac0af651e6bc00556b0",
+      "movements": [
+        "moved PTS"
+      ],
+      "sentence": "A student transfers 5 PTS to a classmate.",
+      "cite": "tx"
     },
     {
       "title": "Holder returns PTS to its issuer",
-      "operationId": "27433485127933953",
-      "transactionHash": "3baf8e5524b582a053dde92ea66a7d1dbd4984b3c7a5aeb42b99cb9524dce6ad",
-      "expected": "retired",
-      "caption": "retired"
+      "operationId": "27450853975666689",
+      "transactionHash": "ba6f009767ce418db53245e85628cc4b7903e63784833e446f68a9062e2cecd0",
+      "movements": [
+        "retired PTS"
+      ],
+      "sentence": "Returning 2 PTS to their issuer retires them.",
+      "cite": "tx"
+    },
+    {
+      "title": "Issuer claws back CLASS",
+      "operationId": "27450862565613569",
+      "transactionHash": "cb4226ee02b130dd510908d33cf5478744592f8765129dbd1f3a6837f6dbe2b7",
+      "movements": [
+        "clawedback CLASS"
+      ],
+      "sentence": "The school claws back 4 CLASS.",
+      "cite": "tx"
+    },
+    {
+      "title": "Issuer creates a claimable balance",
+      "operationId": "27450866860597249",
+      "transactionHash": "df943bf3ae6624473c3ea109b94ce7a0cd8cc92b1afc1fe541bfd193d223405e",
+      "movements": [
+        "created CLASS"
+      ],
+      "sentence": "The school then sends 3 CLASS as a claimable balance.",
+      "cite": "tx"
+    },
+    {
+      "title": "PTS issuer path-pays CLASS",
+      "operationId": "27450875450511361",
+      "transactionHash": "6d1725b1772f815442bf93d362f293625f1c77d7fe5f49c33eeae76e4b15b600",
+      "movements": [
+        "created PTS",
+        "moved CLASS"
+      ],
+      "sentence": "The path payment creates the 2 CLASS it delivers.",
+      "cite": "tx"
+    },
+    {
+      "title": "CLASS moved by its asset contract",
+      "operationId": "27450884040503297",
+      "transactionHash": "37193e7aaab7deecdf3fd06ad9a814c0f8a084d9531764bc7d2cba994c8f24dc",
+      "movements": [
+        "moved CLASS"
+      ],
+      "sentence": "A contract call mints 1 CLASS for the classmate.",
+      "cite": "tx"
     },
     {
       "title": "XLM payment (not judged)",
-      "operationId": "27433489422880769",
-      "transactionHash": "25098c059645aacbf58b481a6e929ee425dcfec7bb00d6bd92439aa9b409e6d7",
-      "expected": "unverified",
-      "caption": "moved"
+      "operationId": "27450858270629889",
+      "transactionHash": "df94c1ae3a9e27aa3a704fcbc6976e6ef6de7803dd8b1055ffb528be22615f40",
+      "movements": [],
+      "sentence": "Finally, 1 XLM is sent for fees.",
+      "cite": "tx"
     }
   ]
 }

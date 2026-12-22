@@ -86,6 +86,10 @@ h2 {
   --tone: var(--bad);
 }
 
+.row[data-status='noclaim'] {
+  --tone: var(--muted);
+}
+
 .row[data-status='unverified'] {
   --tone: var(--unknown);
   border-style: dashed;
@@ -99,19 +103,7 @@ h2 {
   gap: 0.75rem;
 }
 
-.draft label {
-  display: grid;
-  gap: 0.2rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.draft label:first-child {
-  flex: 1 1 16rem;
-}
-
-input,
+textarea,
 select,
 button {
   font: inherit;
@@ -123,9 +115,41 @@ button {
   padding: 0.45rem 0.65rem;
 }
 
-input {
+form > label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+textarea {
   width: 100%;
+  resize: vertical;
   font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.upload {
+  align-self: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.draft .badge {
+  margin: 0;
+}
+
+.draft label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.cite {
+  margin: 0 0 0.6rem;
+}
+
+.movement {
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--rule);
 }
 
 button {
@@ -203,9 +227,7 @@ dl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.2rem 0.9rem;
-  margin: 0.7rem 0 0;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--rule);
+  margin: 0.4rem 0 0;
   font-size: 0.88rem;
 }
 

@@ -1,22 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bindRecords, classifyPayment, parseOperationId, splitOperationId } from '../web/lib/verify.js';
-import {
-  HOLDER,
-  ISSUER,
-  OTHER_ISSUER,
-  SECOND_HOLDER,
-  TX_TOKEN,
-  opId,
-  operation,
-  transaction,
-} from './fixtures/synthetic.js';
+import { bindRecords, judge, movementsOf, splitOperationId } from '../web/lib/verify.js';
+import { HOLDER, ISSUER, OTHER_ISSUER, SECOND_HOLDER, opId, operation, transaction } from './fixtures/synthetic.js';
+
+const kinds = (op, effects) => movementsOf(op, effects).movements.map((m) => `${m.kind} ${m.code}`);
 
 test('operation IDs beyond the safe-integer range keep every digit', () => {
-  const parsed = parseOperationId('  27381906865664001 ');
-  assert.equal(parsed.id, '27381906865664001');
-  assert.ok(BigInt(parsed.id) > BigInt(Number.MAX_SAFE_INTEGER));
-  assert.deepEqual(splitOperationId(parsed.id), {
+  assert.deepEqual(splitOperationId('27381906865664001'), {
     ledger: 6375347n,
     transactionIndex: 3n,
     operationIndex: 1n,
@@ -24,68 +14,92 @@ test('operation IDs beyond the safe-integer range keep every digit', () => {
   });
 });
 
-test('text that is not an operation ID is refused before any request', () => {
-  const refused = ['', 'abc', '007', '1.5', '1e9', '-4', '9223372036854775808', 'ab'.repeat(32), TX_TOKEN, '4097'];
-  for (const text of refused) assert.equal(parseOperationId(text).ok, false, text);
-});
-
 test('the sender or receiver is compared with the payment’s own issuer', () => {
-  const kind = (overrides) => classifyPayment(operation(1, overrides)).kind;
-  assert.equal(kind({ from: ISSUER, to: HOLDER }), 'created');
-  assert.equal(kind({ from: HOLDER, to: ISSUER }), 'retired');
-  assert.equal(kind({ from: HOLDER, to: SECOND_HOLDER }), 'moved');
+  assert.deepEqual(kinds(operation()), ['created DEMO']);
+  assert.deepEqual(kinds(operation(1, { from: HOLDER, to: ISSUER })), ['retired DEMO']);
+  assert.deepEqual(kinds(operation(1, { from: HOLDER, to: SECOND_HOLDER })), ['moved DEMO']);
+  assert.deepEqual(kinds(operation(1, { asset_issuer: OTHER_ISSUER })), ['moved DEMO']);
 });
 
-test('changing only the issuer changes the answer: same code is not the same asset', () => {
-  assert.equal(classifyPayment(operation(1)).kind, 'created');
-  assert.equal(classifyPayment(operation(1, { asset_issuer: OTHER_ISSUER })).kind, 'moved');
+test('clawbacks and claimable balances', () => {
+  assert.deepEqual(kinds(operation(1, { type: 'clawback', from: HOLDER })), ['clawedback DEMO']);
+  const create = { type: 'create_claimable_balance', asset: `DEMO:${ISSUER}`, source_account: ISSUER };
+  assert.deepEqual(kinds(operation(1, create)), ['created DEMO']);
+  assert.deepEqual(kinds(operation(1, { ...create, source_account: HOLDER })), ['moved DEMO']);
+  const claimed = { type: 'claimable_balance_claimed', asset: `DEMO:${ISSUER}`, account: ISSUER, amount: '1.0000000' };
+  assert.deepEqual(kinds(operation(1, { type: 'claim_claimable_balance' }), [claimed]), ['retired DEMO']);
+  assert.equal(movementsOf(operation(1, { type: 'claim_claimable_balance' }), []).unjudged[0].opaque, true);
 });
 
-test('anything other than a plain classic payment is declined', () => {
-  const declined = {
-    'path payment': { type: 'path_payment_strict_send', type_i: 13 },
-    'contract call': { type: 'invoke_host_function', type_i: 24 },
-    'disagreeing type number': { type_i: 2 },
-    XLM: { asset_type: 'native' },
-    'liquidity pool share': { asset_type: 'liquidity_pool_shares' },
-    'prototype key as asset type': { asset_type: 'toString' },
-    'code too long for its type': { asset_code: 'TOOLONG' },
-    'muxed sender': { from_muxed: 'M'.repeat(69) },
-    'muxed receiver id': { to_muxed_id: '7' },
-    'self payment': { to: ISSUER },
-    'zero amount': { amount: '0.0000000' },
-    'amount without seven decimals': { amount: '12.5' },
-    'missing sender': { from: undefined },
-    'malformed issuer': { asset_issuer: 'GSHORT' },
-  };
-  for (const [name, overrides] of Object.entries(declined)) {
-    const result = classifyPayment(operation(1, overrides));
-    assert.equal(result.ok, false, name);
-    assert.equal(result.kind, undefined, name);
-  }
+test('contract calls follow Horizon’s asset balance changes', () => {
+  const change = (type) => ({
+    type, from: HOLDER, to: SECOND_HOLDER, amount: '1.0000000',
+    asset_type: 'credit_alphanum4', asset_code: 'DEMO', asset_issuer: ISSUER,
+  });
+  const call = (changes) => operation(1, { type: 'invoke_host_function', asset_balance_changes: changes });
+  assert.deepEqual(kinds(call(['mint', 'transfer', 'burn', 'clawback'].map(change))), [
+    'created DEMO', 'moved DEMO', 'retired DEMO', 'clawedback DEMO',
+  ]);
+  assert.equal(movementsOf(call([])).unjudged[0].opaque, true);
 });
 
-test('records that match each other are bound', () => {
-  const bound = bindRecords(opId(2), operation(2), transaction());
-  assert.equal(bound.ok, true);
-  assert.equal(bound.ledger, 5_000_000);
+const pathPayment = (overrides) =>
+  operation(1, {
+    type: 'path_payment_strict_send',
+    source_asset_type: 'credit_alphanum4',
+    source_asset_code: 'OTHR',
+    source_asset_issuer: OTHER_ISSUER,
+    source_amount: '2.0000000',
+    from: HOLDER,
+    to: SECOND_HOLDER,
+    amount: '2.0000000',
+    ...overrides,
+  });
+const sale = (seller, amount) => ({
+  type: 'trade', account: seller, sold_asset_code: 'DEMO', sold_asset_issuer: ISSUER, sold_amount: amount,
 });
 
-test('any mismatch between request, operation and transaction is refused', () => {
-  const good = () => [opId(1), operation(1), transaction()];
-  const broken = {
-    'answer for the adjacent operation': [opId(2), operation(1), transaction()],
-    'cursor for another operation': [opId(1), operation(1, { paging_token: opId(2) }), transaction()],
-    'failed operation': [opId(1), operation(1, { transaction_successful: false }), transaction()],
-    'failed transaction': [opId(1), operation(1), transaction({ successful: false })],
-    'another transaction': [opId(1), operation(1), transaction({ hash: 'cd'.repeat(32) })],
-    'wrong ledger': [opId(1), operation(1), transaction({ ledger: 4_999_999 })],
-    'ledger as text': [opId(1), operation(1), transaction({ ledger: '5000000' })],
-    'wrong position in the ledger': [opId(1), operation(1), transaction({ paging_token: opId(1) })],
-    'different times': [opId(1), operation(1), transaction({ created_at: '2026-12-20T10:00:05Z' })],
-    'missing time': [opId(1), operation(1, { created_at: undefined }), transaction({ created_at: undefined })],
-    'missing parent hash': [opId(1), operation(1, { transaction_hash: undefined }), transaction()],
-  };
-  assert.equal(bindRecords(...good()).ok, true);
-  for (const [name, args] of Object.entries(broken)) assert.equal(bindRecords(...args).ok, false, name);
+test('path payments are judged per side, including units an issuer’s offer creates', () => {
+  assert.deepEqual(kinds(pathPayment(), []), ['moved OTHR', 'moved DEMO']);
+  assert.deepEqual(kinds(pathPayment({ from: OTHER_ISSUER, to: ISSUER }), []), ['created OTHR', 'retired DEMO']);
+  assert.deepEqual(kinds(pathPayment(), [sale(ISSUER, '2.0000000')]), ['moved OTHR', 'created DEMO']);
+  const partial = movementsOf(pathPayment(), [sale(ISSUER, '0.5000000')]);
+  assert.equal(partial.movements.length, 1);
+  assert.equal(partial.unjudged[0].opaque, true);
+});
+
+test('unusable records are declined, not guessed', () => {
+  const bad = [
+    { asset_type: 'native' }, { amount: '0.0000000' }, { amount: '12.5' }, { from: undefined },
+    { asset_issuer: 'GSHORT' }, { to: ISSUER }, { type: 'manage_sell_offer' },
+  ];
+  for (const overrides of bad) assert.deepEqual(kinds(operation(1, overrides)), [], JSON.stringify(overrides));
+});
+
+test('records must belong to each other and have succeeded', () => {
+  assert.equal(bindRecords(operation(), transaction()).ok, true);
+  const bad = [
+    [operation(1, { paging_token: opId(2) }), transaction()],
+    [operation(1, { transaction_successful: false }), transaction()],
+    [operation(), transaction({ successful: false })],
+    [operation(), transaction({ hash: 'cd'.repeat(32) })],
+    [operation(), transaction({ ledger: 4 })],
+  ];
+  for (const [op, tx] of bad) assert.equal(bindRecords(op, tx).ok, false);
+});
+
+test('a verdict is “contradicted” only when nothing unseen could make the claim true', () => {
+  const record = (overrides) => movementsOf(operation(1, overrides));
+  assert.equal(judge('created', record()).status, 'supported');
+  assert.equal(judge('moved', record()).status, 'contradicted');
+  assert.equal(judge(null, record()).status, 'noclaim');
+  assert.equal(judge('retired', record({ type: 'clawback', from: HOLDER })).status, 'supported');
+  assert.equal(judge('clawedback', record({ from: HOLDER, to: ISSUER })).status, 'contradicted');
+
+  const two = movementsOf(pathPayment({ from: OTHER_ISSUER }), []);
+  assert.equal(judge('created', two).status, 'unverified');
+  assert.equal(judge('created', two, ['DEMO']).status, 'contradicted');
+
+  const hidden = { movements: record().movements, unjudged: [{ reason: 'x', opaque: true }] };
+  assert.equal(judge('moved', hidden).status, 'unverified');
 });
