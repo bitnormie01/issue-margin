@@ -1,12 +1,15 @@
+<!-- readme-schema: R3-cli-tool v1 + event-overlay -->
 # Issue Margin
 
 **A fact-checker for Stellar token claims in docs: does the transaction you cite really create, move or retire tokens?**
+
+## Demo
 
 **Live page (Testnet, read only):** https://bitnormie01.github.io/issue-margin/
 
 [![Watch the demo (about 90 seconds, narrated)](docs/demo/thumbnail.png)](docs/demo/issue-margin-demo.mp4)
 
-## The problem
+## What it does
 
 On Stellar, issuing an asset, passing it around and returning it to the issuer can all be the same operation: a
 `payment`. Which one happened depends on whether the sender or receiver issues **that payment's own asset**. Path
@@ -18,11 +21,9 @@ explorer link in it is read, the claim on that line is picked up from its words,
 **contradicted**, **could not verify** or **no claim found**. The same check runs from the command line, so a docs
 repository can fail its build on a wrong caption.
 
-## Who it is for
+**Who it is for:** People who write or review Stellar teaching material: tutorial authors, documentation maintainers, course writers.
 
-People who write or review Stellar teaching material: tutorial authors, documentation maintainers, course writers.
-
-## Try it
+## Quickstart
 
 You need **Node 22.12 or later**. No keys, wallet, account or environment variables, and nothing to install.
 
@@ -35,6 +36,16 @@ npm start
 Open <http://127.0.0.1:4173> and click **Try the sample lesson** (set `PORT` if 4173 is taken). The lesson has nine
 sentences, some wrong on purpose: you should see 4 supported, 4 contradicted and 1 could not be verified (an XLM
 payment). Change the claim in any row and the verdict updates. **Download report** saves the result as Markdown.
+
+## Built at Stellar Hacks: Full Orbit
+
+Open pool, developer tooling. Team/entrant details are not independently verified here. The repository records work during the event and subsequent documentation repair; no claim of organizer acceptance or submitted entry. See [recovery runsheet](docs/guide/2026-12-23-stellar-hacks-full-orbit-runsheet.md) for exact historical/current boundaries, limitations and unresolved gates.
+
+## Install
+
+Node 22.12 or later. No runtime dependencies for the browser/CLI; npm ci installs pinned optional sample-script dependencies.
+
+## Usage
 
 From the command line:
 
@@ -51,7 +62,7 @@ In another repository's GitHub Actions:
 - run: node issue-margin/cli.js docs/lesson.md
 ```
 
-## What gets judged
+## Commands / API reference
 
 Each movement is compared with the issuer of its own asset.
 
@@ -73,8 +84,9 @@ Each movement is compared with the issuer of its own asset.
 The claim is read from keywords ("mints", "transfers", "burns", "claws back" …). A line with none or several gets
 *no claim found*; you can pick one.
 
-## On Testnet
+## How it works
 
+### On Testnet
 Made for this project with throwaway Friendbot accounts by `npm run examples`
 ([`web/sample-lesson.md`](web/sample-lesson.md) is the lesson built from them):
 
@@ -102,8 +114,7 @@ It re-hashes each signed envelope and works out the movements from the XDR. Whil
 
 **After a Testnet reset** these records disappear: `npm run examples` makes new ones and rewrites the lesson.
 
-## Why this, when the network already has asset events
-
+### Why this, when the network already has asset events
 The rule is documented: the [clawback guide](https://developers.stellar.org/docs/build/guides/transactions/clawbacks)
 says sending an asset to its issuing account is equivalent to burning it, and
 [CAP-67](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0067.md) makes the network emit `mint`,
@@ -115,8 +126,7 @@ does that comparison, from Horizon records, for the transactions a document cite
 **Evidence of need:** we know of nobody who has asked for this tool, and we have done no user research. The case is
 reasoned from how these operations look alike.
 
-## Code
-
+### Code
 ```
 web/lib/verify.js   rules: operation record -> movements -> verdict (pure)
 web/lib/refs.js     finds citations and claims in a document (pure)
@@ -132,7 +142,16 @@ test/               offline tests (synthetic records and saved Horizon responses
 Plain ES modules, no runtime dependencies, no build step: `web/` can be served by any static host.
 `@stellar/stellar-sdk` is used only by the two sample scripts. Run the tests with `npm test`.
 
-## Limits
+## How to run
+
+```sh
+git clone https://github.com/bitnormie01/issue-margin.git
+cd issue-margin
+npm start
+```
+Open http://127.0.0.1:4173. No credentials or wallet needed by the read-only app. Run npm test to recheck offline code paths. Optional sample/marker write commands are not part of startup or ordinary checking; they require separate authorized Testnet-only use.
+
+## Roadmap
 
 - **Testnet only.** Mainnet links are reported as such and not read.
 - **Horizon is trusted.** Responses are checked for consistency with each other, not against ledger signatures.

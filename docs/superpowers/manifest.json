@@ -1,0 +1,151 @@
+{
+  "project": "issue-margin",
+  "spec": "docs/superpowers/specs/2026-12-23-issue-margin-design.md",
+  "subsystems": [
+    "rules",
+    "integration",
+    "delivery",
+    "readme"
+  ],
+  "tasks": [
+    {
+      "id": "rules:1",
+      "subsystem": "rules",
+      "title": "Revalidate source parsing and token movement rules",
+      "plan": "docs/superpowers/plans/2026-12-23-issue-margin-rules.md",
+      "depends_on": [],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": [
+          "web/lib/refs.js",
+          "web/lib/verify.js",
+          "test/refs.test.js",
+          "test/verify.test.js"
+        ]
+      },
+      "provides": [
+        "findCitations(document) -> citations; judge(claim, {movements, unjudged}, assetHints) -> verdict"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "node --test test/refs.test.js test/verify.test.js && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "test: revalidate issue-margin rules boundary",
+      "human_gate": false,
+      "allow_empty": true,
+      "status": "pending"
+    },
+    {
+      "id": "integration:2",
+      "subsystem": "integration",
+      "title": "Revalidate the bound Testnet reader and local entry point",
+      "plan": "docs/superpowers/plans/2026-12-23-issue-margin-integration.md",
+      "depends_on": [
+        "rules:1"
+      ],
+      "effort": "medium",
+      "model_tier": "standard",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": [
+          "web/lib/check.js",
+          "web/lib/horizon.js",
+          "web/lib/report.js",
+          "web/app.js",
+          "cli.js",
+          "server.js",
+          "web/index.html",
+          "test/check.test.js",
+          "test/server.test.js",
+          "test/fixtures/testnet-recorded.json"
+        ]
+      },
+      "provides": [
+        "readCitations(citations, {getJson, signal, now}) -> Promise<items>"
+      ],
+      "requires": [
+        "findCitations(document) -> citations; judge(claim, {movements, unjudged}, assetHints) -> verdict"
+      ],
+      "gate": {
+        "run": "npm test && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "test: revalidate issue-margin integration boundary",
+      "human_gate": false,
+      "allow_empty": true,
+      "status": "pending"
+    },
+    {
+      "id": "delivery:3",
+      "subsystem": "delivery",
+      "title": "Inspect existing public Pages and media scope",
+      "plan": "docs/superpowers/plans/2026-12-23-issue-margin-delivery.md",
+      "depends_on": [
+        "integration:2"
+      ],
+      "effort": "medium",
+      "model_tier": "standard",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": [
+          ".github/workflows/pages.yml",
+          ".github/workflows/ci.yml",
+          "docs/demo/issue-margin-demo.mp4",
+          "README.md"
+        ]
+      },
+      "provides": [
+        "Existing Pages GET reachable and media metadata parseable"
+      ],
+      "requires": [
+        "readCitations(citations, {getJson, signal, now}) -> Promise<items>"
+      ],
+      "gate": {
+        "run": "curl -fsS --max-time 20 https://bitnormie01.github.io/issue-margin/ >/dev/null && ffprobe -v error -show_entries format=duration docs/demo/issue-margin-demo.mp4 && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "test: revalidate issue-margin delivery boundary",
+      "human_gate": false,
+      "allow_empty": true,
+      "status": "pending"
+    },
+    {
+      "id": "readme:4",
+      "subsystem": "readme",
+      "title": "Verify judge-facing README schema",
+      "plan": "docs/superpowers/plans/2026-12-23-issue-margin-readme.md",
+      "depends_on": [
+        "delivery:3"
+      ],
+      "effort": "medium",
+      "model_tier": "standard",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": [
+          "README.md"
+        ]
+      },
+      "provides": [
+        "README heading conformance"
+      ],
+      "requires": [
+        "Existing Pages GET reachable and media metadata parseable"
+      ],
+      "gate": {
+        "run": "python3 -c 'from pathlib import Path; import re; t=Path(\"README.md\").read_text(); assert t.splitlines()[0]==\"<!-- readme-schema: R3-cli-tool v1 + event-overlay -->\"; assert re.findall(r\"^#{1,2} .*$\",\"\\n\".join(t.split(chr(96)*3)[::2]),re.M)==[\"# Issue Margin\", \"## Demo\", \"## What it does\", \"## Quickstart\", \"## Built at Stellar Hacks: Full Orbit\", \"## Install\", \"## Usage\", \"## Commands / API reference\", \"## How it works\", \"## How to run\", \"## Roadmap\", \"## License\"]; print(\"PASS\")'",
+        "expect": "PASS"
+      },
+      "commit": "test: verify restored README schema",
+      "human_gate": false,
+      "allow_empty": true,
+      "status": "pending"
+    }
+  ]
+}
