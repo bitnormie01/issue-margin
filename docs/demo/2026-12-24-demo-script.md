@@ -1,0 +1,128 @@
+<!-- demo-script-schema: v2 -->
+# Issue Margin — demo script
+
+## 0 — Production card
+
+| field | value |
+|---|---|
+| Project | Issue Margin |
+| Event | Stellar Hacks: Full Orbit |
+| Target length | 1:30 |
+| Resolution / fps | 1920×1080 @ 30 |
+| Voice | Kokoro ONNX · af_heart |
+| Music | off |
+| Wallet on camera | N/A · read-only |
+| Upload target | Local review only |
+| Layout | framed · 1360×765 |
+| Assembly | compose |
+| Schema | v2 |
+
+## 1 — Story & time budget
+
+Prove: The sample lesson mistakes a payment back to the issuer for token creation.
+Money shot: scene S2.
+
+| criterion | weight | seconds |
+|---|---|---|
+| Working product | 30 | 27 |
+| Innovation | 25 | 22.5 |
+| Market fit | 25 | 22.5 |
+| Code quality | 20 | 18 |
+
+## 2 — Pre-flight — set up before recording
+
+| # | item | how to verify | ✓ |
+|---|---|---|---|
+| 1 | App running | Hosted build, no local server. Open https://bitnormie01.github.io/issue-margin/ and https://github.com/bitnormie01/issue-margin and verify project headings. | |
+| 2 | Demo data | Check the public Testnet example against the README. Confirm the ten point example identifies retirement and the corrected claim agrees. | |
+| 3 | Wallet state | N/A. Public examples only, no signing or funding. | |
+| 4 | Browser hygiene | New headless context at 1360×765, no login, storage state or extensions. | |
+| 5 | Desktop hygiene | No desktop capture. Check the viewport for private data and notifications. | |
+| 6 | Capture toolchain | See the session card below. Require row 20 before capture. | |
+| 7 | Assets | Text title “Issue Margin”, Full Orbit outro and QR for https://github.com/bitnormie01/issue-margin. No logo or music. | |
+
+Session card · 2026-12-24 · Step 2.5. Rows 9, 11, 16 and 19 passed with Node 22.21, npm 10.9, Python 3.13, over 35 GiB free and FFmpeg 8.1.1 with libx264, AAC and subtitles. Rows 5, 6, 8, 10, 12 and 13 are inapplicable for local headless capture with Kokoro. Row 20 deferred until recorder setup.
+
+## 3 — Shot list
+
+| id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
+|---|---|---|---|---|---|---|---|---|---|
+| S0 | Issue Margin | 5.4 | showCard title | S0 A tutorial says… | recorder | — | Project and claim visible | 3 | |
+| S1 | Check the lesson | 18.3 | Open the checker and load Try the sample lesson | S1 Suppose you are… | recorder | — | School points example is loaded | 3 | |
+| S2 | Follow the issuer | 25.2 | Inspect the ten PTS claim and its verdict, then change the claim to retired | S2 Look at the… | recorder | — | the ten point example identifies retirement and the corrected claim agrees | 3 | |
+| S3 | Three different outcomes | 20.3 | Compare the first sample payment and the classmate transfer with the return | S3 Compare that return… | recorder | — | Creation, movement and retirement distinctions visible | 3 | |
+| S4 | Review before publishing | 12.9 | Show the report download and sample Markdown in the repository | S4 Download the report… | recorder | — | Report action and original lesson visible | 3 | |
+| S5 | Try it yourself | 5.9 | showCard outro | S5 Scan the code… | recorder | — | Full Orbit and repository QR visible | 3 | |
+
+## 4 — Narration script
+
+**S0** · words: 11 · planned: 4.6s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
+1. A tutorial says this payment created tokens, but who received them?
+
+**S1** · words: 37 · planned: 15.4s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
+1. Suppose you are reviewing a lesson about school points on Stellar.
+2. The author included a transaction link beside every example.
+3. Those links help, but the word payment alone leaves something unresolved.
+4. Did the supply of points change?
+
+**S2** · words: 51 · planned: 21.2s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
+1. Look at the sentence about paying ten points to the school.
+2. The author says this creates more points.
+3. The school issued those points and is now receiving them back.
+4. That retires the tokens.
+5. Change the claim to match the direction of the payment.
+6. The verdict updates against the same underlying record.
+
+**S3** · words: 41 · planned: 17.1s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
+1. Compare that return with the payment from the school to a student.
+2. Here the issuer sends the asset, creating units.
+3. When one classmate pays another, neither end is the issuer.
+4. The points move between holders and the supply stays the same.
+
+**S4** · words: 26 · planned: 10.8s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
+1. Download the report and send the flagged sentences back to the author.
+2. Keep the original links with the edits so another reviewer can check the reasoning.
+
+**S5** · words: 12 · planned: 5.0s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
+1. Scan the code to try Issue Margin on the full sample lesson.
+
+## 5 — Assembly plan
+
+Cut directly from the title through S1, S2, S3 and S4 to the S5 repository card. Use compose with high-contrast sentence captions below the footage and a separate SRT. Music off. Normalize to −14 LUFS with finish.py and export 1080p H.264 to exports/demo-final.mp4 per references/demo-stack.md.
+
+## 6 — QC record
+
+| check | scene(s) | pass/fail | note |
+|---|---|---|---|
+| money shot visible | | | |
+| text legible at 1080p | | | |
+| captions present + synced | | | |
+| no capture yellow border | | | N/A unless a gfxcapture scene exists |
+| no secret / no address that shouldn't be on screen | | | |
+| per-scene duration within budget | | | |
+| total duration within ±10% | | | |
+| audio present, loudness sane | | | |
+| pointer visible at every click | | | |
+| title and captions clear of the product | | | |
+| narration matches the recorded result | | | |
+| page errors reviewed (each listed with a verdict) | | | |
+
+## 7 — Publish block
+
+| field | value |
+|---|---|
+| Upload target + account | Local only, no upload authorized |
+| Title | Issue Margin — Follow the issuer |
+| Description | The sample lesson mistakes a payment back to the issuer for token creation. Try it at https://bitnormie01.github.io/issue-margin/ Source https://github.com/bitnormie01/issue-margin · Public Stellar Testnet examples and prior results; synthetic voice Kokoro af_heart; no sped-up footage. Music attribution is inapplicable. |
+| Tags | Stellar, Full Orbit, Testnet, Issue Margin |
+| Disclosures | Public Stellar Testnet examples and prior results; synthetic voice Kokoro af_heart; no sped-up footage |
+| Visibility | unlisted |
+| URL | TBD |
+| Verified logged-out | TBD |
+| Resolves | submission-draft demo video URL |
+
+## 8 — Status ledger
+
+| date | event | by |
+|---|---|---|
+| 2026-12-24 | scripted | demo-studio |
