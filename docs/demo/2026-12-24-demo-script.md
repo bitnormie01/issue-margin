@@ -19,7 +19,7 @@
 
 ## 1 — Story & time budget
 
-Prove: The sample lesson mistakes a payment back to the issuer for token creation.
+Prove: The sample lesson mistakes a transfer of existing points for token creation.
 Money shot: scene S2.
 
 | criterion | weight | seconds |
@@ -34,7 +34,7 @@ Money shot: scene S2.
 | # | item | how to verify | ✓ |
 |---|---|---|---|
 | 1 | App running | Hosted build, no local server. Open https://bitnormie01.github.io/issue-margin/ and https://github.com/bitnormie01/issue-margin and verify project headings. | |
-| 2 | Demo data | Check the public Testnet example against the README. Confirm the ten point example identifies retirement and the corrected claim agrees. | |
+| 2 | Demo data | Check the public Testnet example against the README. Confirm the ten point example identifies movement and the corrected claim agrees. | |
 | 3 | Wallet state | N/A. Public examples only, no signing or funding. | |
 | 4 | Browser hygiene | New headless context at 1360×765, no login, storage state or extensions. | |
 | 5 | Desktop hygiene | No desktop capture. Check the viewport for private data and notifications. | |
@@ -47,12 +47,12 @@ Session card · 2026-12-24 · Step 2.5. Rows 9, 11, 16 and 19 passed with Node 2
 
 | id | title | seconds | visual (route/action/window) | narration cue | driver | wallet verbs | gate assertion | retakes | take |
 |---|---|---|---|---|---|---|---|---|---|
-| S0 | Issue Margin | 5.4 | showCard title | S0 A tutorial says… | recorder | — | Project and claim visible | 3 | |
-| S1 | Check the lesson | 18.3 | Open the checker and load Try the sample lesson | S1 Suppose you are… | recorder | — | School points example is loaded | 3 | |
-| S2 | Follow the issuer | 25.2 | Inspect the ten PTS claim and its verdict, then change the claim to retired | S2 Look at the… | recorder | — | the ten point example identifies retirement and the corrected claim agrees | 3 | |
-| S3 | Three different outcomes | 20.3 | Compare the first sample payment and the classmate transfer with the return | S3 Compare that return… | recorder | — | Creation, movement and retirement distinctions visible | 3 | |
-| S4 | Review before publishing | 12.9 | Show the report download and sample Markdown in the repository | S4 Download the report… | recorder | — | Report action and original lesson visible | 3 | |
-| S5 | Try it yourself | 5.9 | showCard outro | S5 Scan the code… | recorder | — | Full Orbit and repository QR visible | 3 | |
+| S0 | Issue Margin | 5.5 | showCard title | S0 A tutorial says… | recorder | — | Project and claim visible | 3 | |
+| S1 | Check the lesson | 18.6 | Open the checker and load Try the sample lesson | S1 Suppose you are… | recorder | — | School points example is loaded | 3 | |
+| S2 | Follow the issuer | 25.6 | Inspect the ten PTS claim and its verdict, then change the claim to moved | S2 Look at the… | recorder | — | the ten point example identifies movement and the corrected claim agrees | 3 | |
+| S3 | Three different outcomes | 19.1 | Compare the first sample payment, the classmate transfer and the two point return | S3 Now compare three… | recorder | — | Creation, movement and retirement distinctions visible | 3 | |
+| S4 | Review before publishing | 13.1 | Show the report download and sample Markdown in the repository | S4 Download the report… | recorder | — | Report action and original lesson visible | 3 | |
+| S5 | Try it yourself | 6.0 | showCard outro | S5 Scan the code… | recorder | — | Full Orbit and repository QR visible | 3 | |
 
 ## 4 — Narration script
 
@@ -68,16 +68,16 @@ Session card · 2026-12-24 · Step 2.5. Rows 9, 11, 16 and 19 passed with Node 2
 **S2** · words: 51 · planned: 21.2s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
 1. Look at the sentence about paying ten points to the school.
 2. The author says this creates more points.
-3. The school issued those points and is now receiving them back.
-4. That retires the tokens.
+3. But the school did not issue this particular asset.
+4. These ten points simply changed hands.
 5. Change the claim to match the direction of the payment.
 6. The verdict updates against the same underlying record.
 
-**S3** · words: 41 · planned: 17.1s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
-1. Compare that return with the payment from the school to a student.
-2. Here the issuer sends the asset, creating units.
-3. When one classmate pays another, neither end is the issuer.
-4. The points move between holders and the supply stays the same.
+**S3** · words: 38 · planned: 15.8s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
+1. Now compare three different payments in the lesson.
+2. The school creates units of its own asset by paying a student.
+3. A transfer between classmates moves existing points.
+4. And here, returning two points to their actual issuer retires them.
 
 **S4** · words: 26 · planned: 10.8s @ ~2.4 w/s · tone: conversational · gloss: PTS → P T S
 1. Download the report and send the flagged sentences back to the author.
@@ -113,7 +113,7 @@ Cut directly from the title through S1, S2, S3 and S4 to the S5 repository card.
 |---|---|
 | Upload target + account | Local only, no upload authorized |
 | Title | Issue Margin — Follow the issuer |
-| Description | The sample lesson mistakes a payment back to the issuer for token creation. Try it at https://bitnormie01.github.io/issue-margin/ Source https://github.com/bitnormie01/issue-margin · Public Stellar Testnet examples and prior results; synthetic voice Kokoro af_heart; no sped-up footage. Music attribution is inapplicable. |
+| Description | The sample lesson mistakes a transfer of existing points for token creation. Try it at https://bitnormie01.github.io/issue-margin/ Source https://github.com/bitnormie01/issue-margin · Public Stellar Testnet examples and prior results; synthetic voice Kokoro af_heart; no sped-up footage. Music attribution is inapplicable. |
 | Tags | Stellar, Full Orbit, Testnet, Issue Margin |
 | Disclosures | Public Stellar Testnet examples and prior results; synthetic voice Kokoro af_heart; no sped-up footage |
 | Visibility | unlisted |
@@ -126,3 +126,5 @@ Cut directly from the title through S1, S2, S3 and S4 to the S5 repository card.
 | date | event | by |
 |---|---|---|
 | 2026-12-24 | scripted | demo-studio |
+| 2026-12-24 | approved | Project owner in chat, including Kokoro af_heart |
+| 2026-12-24 | superseded-edit (correct S2 and S3 after checking the issuer of PTS) | Demo Studio |
