@@ -1,0 +1,84 @@
+{
+  "title": "Issue Margin",
+  "baseUrl": "https://bitnormie01.github.io/issue-margin/",
+  "viewport": {
+    "width": 1360,
+    "height": 765
+  },
+  "layout": "framed",
+  "targetSeconds": 90,
+  "disclosures": [
+    "Public Stellar Testnet examples and prior results",
+    "synthetic voice Kokoro af_heart",
+    "no sped-up footage"
+  ],
+  "scenes": [
+    {
+      "id": "s0",
+      "title": "Issue Margin",
+      "minSeconds": 5.5,
+      "retakes": 3,
+      "sentences": [
+        "A tutorial says this payment created tokens, but who received them?"
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "Check the lesson",
+      "minSeconds": 18.6,
+      "retakes": 3,
+      "sentences": [
+        "Suppose you are reviewing a lesson about school points on Stellar.",
+        "The author included a transaction link beside every example.",
+        "Those links help, but the word payment alone leaves something unresolved.",
+        "Did the supply of points change?"
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Follow the issuer",
+      "minSeconds": 25.6,
+      "retakes": 3,
+      "sentences": [
+        "Look at the sentence about paying ten points to the school.",
+        "The author says this creates more points.",
+        "But the school did not issue this particular asset.",
+        "These ten points simply changed hands.",
+        "Change the claim to match the direction of the payment.",
+        "The verdict updates against the same underlying record."
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Three different outcomes",
+      "minSeconds": 19.1,
+      "retakes": 3,
+      "sentences": [
+        "Now compare three different payments in the lesson.",
+        "The school creates units of its own asset by paying a student.",
+        "A transfer between classmates moves existing points.",
+        "And here, returning two points to their actual issuer retires them."
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Review before publishing",
+      "minSeconds": 13.1,
+      "retakes": 3,
+      "sentences": [
+        "Download the report and send the flagged sentences back to the author.",
+        "Keep the original links with the edits so another reviewer can check the reasoning."
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Try it yourself",
+      "minSeconds": 6,
+      "retakes": 3,
+      "sentences": [
+        "Scan the code to try Issue Margin on the full sample lesson."
+      ]
+    }
+  ],
+  "generatedFrom": "docs/demo/2026-12-24-demo-script.md@sha256:76171c34aa1a1f6b19a36d0a12b9de2ce6c0a95741a3aa9ae21b3e2e635d8e69"
+}
